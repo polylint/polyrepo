@@ -141,8 +141,13 @@ setup_polylint() {
 trust_configs() {
   local config
   for config in "$root/mise.toml" "$root"/*/mise.toml; do
-    mise trust -q "$config"
+    [ ! -f "$config" ] || mise trust -q "$config"
   done
+}
+
+clone_missing() {
+  cd "$root"
+  mise run setup:clone
 }
 
 run_mise_setup() {
@@ -176,5 +181,8 @@ together install_apt_packages install_npm_packages update_rust
 trust_configs
 
 # From here on a failure does not stop the session: it is logged, and the build that needs the tool reports it.
+# Clone first, because the steps after it need every checkout.
+together clone_missing
+trust_configs
 together provide_parser_sources run_mise_setup setup_polylint
 together provide_poly
