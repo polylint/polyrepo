@@ -150,9 +150,11 @@ run_mise_setup() {
   SETUP_SUBREPOS_SKIP=polylint mise run setup
 }
 
-# Run functions at the same time, each with its output in a log. Fails when one of them does.
+# Run functions at the same time, each with its output in a log, and count the failed ones in `failures`. Do not
+# call it from `if` or with `||`: bash then ignores `set -e` inside the functions, which hides their failures. ~keep
+failures=0
 together() {
-  local step status=0 pids=()
+  local step pids=()
   for step in "$@"; do
     "$step" >"/tmp/cloud-setup-$step.log" 2>&1 &
     pids+=("$!")
@@ -160,19 +162,19 @@ together() {
   for step in "$@"; do
     wait "${pids[0]}" || {
       echo "Failed: $step; see /tmp/cloud-setup-$step.log" >&2
-      status=1
+      failures=$((failures + 1))
     }
     pids=("${pids[@]:1}")
   done
-  return "$status"
 }
 
 link_checkouts
 configure_cargo
 write_fetch_poly_components
 together install_apt_packages install_npm_packages update_rust
+[ "$failures" -eq 0 ] || exit 1
 trust_configs
 
 # From here on a failure does not stop the session: it is logged, and the build that needs the tool reports it.
-together provide_parser_sources run_mise_setup setup_polylint || true
-together provide_poly || true
+together provide_parser_sources run_mise_setup setup_polylint
+together provide_poly
