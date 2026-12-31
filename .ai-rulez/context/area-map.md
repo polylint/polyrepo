@@ -14,6 +14,7 @@ x-ai-rulez:
 - `mise.toml` — settings only, no `[tools]` (inherited by every subrepo); `mise-tasks/` — root-only tasks that pin their own tools: `setup:*`,
   `repos:*` (`status`, `pull`), `worktree:*`, `ai-rulez:*` (`check`, `update`), `governance:*`, `lint`/`format`; product
   development tasks live in each repository
+- `cloud-setup.sh` — prepares a Claude Code cloud machine; "Cloud environment" in `README.md` describes it
 - `toolchains.toml` — the `xberg-io/toolchains` baseline the root task pins follow
 - `.ai-rulez/` — governance for this root only; shared modules come from `xberg-io/agent-conventions`
 - `poly.toml` — root lint, format and hook config; subrepos are excluded from discovery

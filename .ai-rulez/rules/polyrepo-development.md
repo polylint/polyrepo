@@ -8,7 +8,7 @@ x-ai-rulez:
     priority: critical
 ---
 
-- This root tracks only orchestration files (`mise.toml`, `mise-tasks/`, `repos.txt`, `toolchains.toml`, `.ai-rulez/`, `.github/`, `poly.toml`; `git ls-files` lists all). Each registry directory is its own git repository: run git, tasks and commits inside it, never stage its files from the root.
+- This root tracks only orchestration files (`mise.toml`, `mise-tasks/`, `cloud-setup.sh`, `repos.txt`, `toolchains.toml`, `.ai-rulez/`, `.github/`, `poly.toml`; `git ls-files` lists all). Each registry directory is its own git repository: run git, tasks and commits inside it, never stage its files from the root.
 - `repos.txt` is the full set of managed repositories. Do not clone, copy or create other top-level directories; add a repository to it and run `mise run setup:clone`. Local scratch goes in `reports/` (ignored); never a sibling checkout or worktree.
 - Work on a branch in `.worktrees/<repo>/<branch>`, created with `mise run worktree:add <repo> <branch>`; one worktree per agent, so parallel agents never share a checkout. `mise run worktree:remove <repo> <branch>` removes it once the branch is merged (layout: the `polyrepo-structure` context).
 - Before changing a repository, read its own `AGENTS.md`/`CLAUDE.md` and run its tasks (`mise -C <repo> tasks`); its conventions override this root's.

@@ -91,6 +91,30 @@ non-zero and names the failed steps at the end; each step reports the repositori
 Rerun any step on its own; every one is idempotent. Afterwards, `mise run ai-rulez:check` and `mise run repos:status`
 confirm the result.
 
+### Cloud environment
+
+[`cloud-setup.sh`](cloud-setup.sh) prepares a Claude Code cloud machine for this workspace: it installs mise, ai-rulez
+and the newest stable Rust, then runs `mise run setup`. The setup script of the `polylint` cloud environment runs it
+from the directory that holds the checkouts:
+
+```sh
+if [ -f polyrepo/cloud-setup.sh ]; then bash polyrepo/cloud-setup.sh; fi
+```
+
+A cloud session puts its checkouts next to each other, so the script links them into the polyrepo root, and
+`setup:clone` clones the rest of `repos.txt`. To push to a repository, add it to the session.
+
+For polylint it leaves out the last step of `mise run setup`, which builds poly from source and does not fit the
+script's five-minute limit; the git hooks there run the released poly that the root tasks pin.
+
+A failed download or setup step does not stop the session: its output is in `/tmp/cloud-setup-*.log`. Two downloads
+reject the certificate of the cloud proxy, so the script installs a command for each:
+
+| Command | Run it in a repository |
+|---------|------------------------|
+| `fetch-parser-sources` | after a dependency update changes the version of `tree-sitter-language-pack` |
+| `fetch-poly-components` | after its poly version changes, or when `poly lint` reports `download_failed` |
+
 ## Tasks
 
 Tasks are scripts under `mise-tasks/`; `mise tasks` lists them. They run against the polyrepo root, the parent of

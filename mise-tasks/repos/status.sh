@@ -21,7 +21,7 @@ while read -r dir _ <&3; do
   fi
   worktrees=$(($(git -C "$repo" worktree list --porcelain | grep -c '^worktree ') - 1))
   note=""
-  if ! git -C "$POLYREPO_ROOT" check-ignore -q "$dir/"; then
+  if ! git -C "$POLYREPO_ROOT" check-ignore -q "$dir"; then
     note=", NOT IGNORED by the polyrepo .gitignore"
     status=1
   fi
