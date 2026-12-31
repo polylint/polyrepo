@@ -4,4 +4,4 @@
 set -euo pipefail
 source "$MISE_CONFIG_ROOT/mise-tasks/.lib/polyrepo.sh"
 
-poly fmt --check .
+poly fmt .

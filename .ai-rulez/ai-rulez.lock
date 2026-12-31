@@ -2,9 +2,9 @@
 # Refresh it with `ai-rulez lock`; `ai-rulez generate --locked` fails when it is stale.
 
 version = 1
-ai_rulez_version = '5.13.2'
+ai_rulez_version = '5.21.0'
 scope = 'all'
-tree = 'sha256:749c2fd485f90684c3fa9af88abf2bebbc75adf5c36cb80885ba036b2554d923'
+tree = 'sha256:fc5aeb1fc132dfa40ce893848c17c9d4c094e531f14ba9f5720ce02b772065bb'
 
 [[include]]
 name = 'xberg-core'
@@ -146,10 +146,10 @@ digest = 'sha256:517c67f45363ed00d4a5ff0b04b8271cb48e0771d2c11b374dec0fad11f403e
 kind = 'context'
 id = 'area-map'
 path = 'context/area-map.md'
-digest = 'sha256:88c9c233d1c4df7913c4fc2d2f173f284966f13bdb0a27e22828ae9b98dc5848'
+digest = 'sha256:adf0e2c41b0244b1822c8aac76baa7e6bc5bd4a5ab9c7f61dee13d0ae5e22aa1'
 
 [[item]]
 kind = 'rule'
 id = 'polyrepo-development'
 path = 'rules/polyrepo-development.md'
-digest = 'sha256:7bf033781a06d1634cd3c453f6ec07924d6519f2f15cc6107855ec9e62a8a01e'
+digest = 'sha256:796ecc3f17376131718975a5b64f37907d7a9f1a99afe4223d2e16da7aa2ec1d'
