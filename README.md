@@ -102,7 +102,8 @@ if [ -f polyrepo/cloud-setup.sh ]; then bash polyrepo/cloud-setup.sh; fi
 ```
 
 A cloud session puts its checkouts next to each other, so the script links them into the polyrepo root, and
-`setup:clone` clones the rest of `repos.txt`. To push to a repository, add it to the session.
+`setup:clone` clones the rest of `repos.txt`, over HTTPS because the machine has no ssh. To push to a repository, add
+it to the session.
 
 For polylint it leaves out the last step of `mise run setup`, which builds poly from source and does not fit the
 script's five-minute limit; the git hooks there run the released poly that the root tasks pin.

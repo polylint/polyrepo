@@ -30,6 +30,10 @@ is_complete_clone() {
 # A dropped connection aborts a clone midway, so each one is retried from scratch. ~keep
 attempts="${SETUP_CLONE_ATTEMPTS:-3}"
 
+# Cloud machines have no ssh client, so the registry's SSH remotes are cloned over HTTPS there. ~keep
+have_ssh=true
+command -v ssh >/dev/null || have_ssh=false
+
 status=0
 while read -r dir remote <&3; do
   target="$POLYREPO_ROOT/$dir"
@@ -47,6 +51,9 @@ while read -r dir remote <&3; do
       continue
     fi
     rm -rf "$target"
+  fi
+  if ! "$have_ssh" && [[ "$remote" =~ ^git@([^:]+):(.+)$ ]]; then
+    remote="https://${BASH_REMATCH[1]}/${BASH_REMATCH[2]}"
   fi
   cloning="$target"
   cloned=false
